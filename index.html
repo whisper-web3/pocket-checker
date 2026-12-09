@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pocket Checker — is that coin claim true?</title>
+<meta name="description" content="Someone hyping a coin in your group chat? Paste the claim. Pocket Checker checks it against real market data and answers in plain words: TRUE, NOT TRUE, or CAN'T VERIFY.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="phone">
+
+  <header class="top">
+    <div class="logo" aria-hidden="true">✓</div>
+    <div>
+      <h1>Pocket Checker</h1>
+      <p class="tagline">Big claim about a coin? Check it before you believe it.</p>
+    </div>
+  </header>
+
+  <div id="sample-banner" class="sample-banner" hidden>
+    Live data can't be reached right now, so you're seeing a <strong>saved snapshot</strong>
+    from <span id="sample-when"></span>. Treat the answers as out of date.
+  </div>
+
+  <main>
+    <section class="card">
+      <label class="step" for="coin-search">1 · Which coin are they talking about?</label>
+      <div class="coin-row" id="coin-chips" role="group" aria-label="Popular coins"></div>
+      <input id="coin-search" type="search" autocomplete="off" placeholder="…or type a coin name, e.g. Marinade"
+             aria-label="Search for a coin">
+      <div id="search-results" class="search-results"></div>
+      <p id="selected-coin" class="selected-coin" hidden></p>
+    </section>
+
+    <section class="card">
+      <label class="step" for="claim-input">2 · What did they claim?</label>
+      <textarea id="claim-input" rows="2" placeholder="Paste what they said, e.g. “SOL is up 10% today!”"></textarea>
+      <p class="hint">Or tap one of these real claims people hear every day:</p>
+      <div class="examples" id="examples"></div>
+      <button id="check-btn" class="check-btn" type="button">Check this claim</button>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section id="verdict-card" class="verdict-card" hidden aria-live="polite">
+      <div id="verdict-word" class="verdict-word"></div>
+      <p id="verdict-sentence" class="verdict-sentence"></p>
+      <div id="verdict-facts" class="verdict-facts"></div>
+      <p id="verdict-source" class="verdict-source"></p>
+    </section>
+
+    <section class="card plain">
+      <h2>How to read the answer</h2>
+      <ul class="legend">
+        <li><span class="dot dot-true"></span><strong>TRUE</strong> — the real numbers back the claim up.</li>
+        <li><span class="dot dot-false"></span><strong>NOT TRUE</strong> — the real numbers say otherwise.</li>
+        <li><span class="dot dot-unknown"></span><strong>CAN'T VERIFY</strong> — the claim is too vague, or the data isn't there. A claim nobody can check is a claim to walk away from.</li>
+      </ul>
+      <p class="fineprint">Pocket Checker only checks facts about price, size and trading activity.
+      It can't tell you whether a coin is a good buy — nobody can. Never invest money you can't afford to lose
+      because a claim checked out.</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    Numbers come from the free public CoinGecko API, fetched live when you tap “Check”.
+    For SOL, JUP, BONK and PYTH the answer also shows the coin’s total supply read live
+    from Solana itself.
+    Nothing here is financial advice.
+    <span class="attribution">Data provided by <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.</span>
+  </footer>
+</div>
+
+<script src="verdict.js"></script>
+<script src="solana.js"></script>
+<script src="sample-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
