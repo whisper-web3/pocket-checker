@@ -7,7 +7,7 @@
 <meta name="description" content="Someone hyping a coin in your group chat? Paste the claim. Pocket Checker checks it against real market data and answers in plain words: TRUE, NOT TRUE, or CAN'T VERIFY.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Fredoka:wght@400;500;600;700&family=Luckiest+Guy&family=Pacifico&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,11 +15,28 @@
 
   <header class="top">
     <div class="logo" aria-hidden="true">✓</div>
-    <div>
+    <div class="top-text">
       <h1>Pocket Checker</h1>
-      <p class="tagline">Big claim about a coin? Check it before you believe it.</p>
+      <p class="tagline">Coin claim? Check it first.</p>
     </div>
+    <div class="top-star" aria-hidden="true">✦</div>
   </header>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>NO HYPE ✦ JUST NUMBERS ✦ NO VIBES ✦ JUST FACTS ✦&nbsp;</span><span>NO HYPE ✦ JUST NUMBERS ✦ NO VIBES ✦ JUST FACTS ✦&nbsp;</span>
+    </div>
+  </div>
+
+  <section class="hero">
+    <p class="hero-kicker">Someone's hyping a coin…</p>
+    <p class="hero-is" aria-hidden="true">IS IT</p>
+    <p class="hero-true">TRUE?</p>
+    <p class="hero-nah" aria-hidden="true">or nah?</p>
+    <div class="burst" aria-hidden="true"><span>LIVE<br>NUMBERS!</span></div>
+    <p class="hero-sub">Paste the claim. Get a straight answer.</p>
+    <svg class="squiggle" viewBox="0 0 220 14" aria-hidden="true" focusable="false"><path d="M2 8 Q 16 1, 30 8 T 58 8 T 86 8 T 114 8 T 142 8 T 170 8 T 198 8 T 218 8" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/></svg>
+  </section>
 
   <div id="sample-banner" class="sample-banner" hidden>
     Live data can't be reached right now, so you're seeing a <strong>saved snapshot</strong>
@@ -27,21 +44,23 @@
   </div>
 
   <main>
-    <section class="card">
-      <label class="step" for="coin-search">1 · Which coin are they talking about?</label>
+    <section class="card coin-card">
+      <label class="step" for="coin-search"><span class="step-num" aria-hidden="true">1</span> Pick the coin</label>
       <div class="coin-row" id="coin-chips" role="group" aria-label="Popular coins"></div>
-      <input id="coin-search" type="search" autocomplete="off" placeholder="…or type a coin name, e.g. Marinade"
+      <input id="coin-search" type="search" autocomplete="off" placeholder="…or search a coin name"
              aria-label="Search for a coin">
       <div id="search-results" class="search-results"></div>
       <p id="selected-coin" class="selected-coin" hidden></p>
     </section>
 
-    <section class="card">
-      <label class="step" for="claim-input">2 · What did they claim?</label>
-      <textarea id="claim-input" rows="2" placeholder="Paste what they said, e.g. “SOL is up 10% today!”"></textarea>
-      <p class="hint">Or tap one of these real claims people hear every day:</p>
+    <section class="card claim-card">
+      <label class="step" for="claim-input"><span class="step-num" aria-hidden="true">2</span> What'd they say?</label>
+      <div class="bubble">
+        <textarea id="claim-input" rows="2" placeholder="Paste what they said, e.g. “SOL is up 10% today!”"></textarea>
+      </div>
+      <p class="hint">Or tap a claim people actually hear:</p>
       <div class="examples" id="examples"></div>
-      <button id="check-btn" class="check-btn" type="button">Check this claim</button>
+      <button id="check-btn" class="check-btn" type="button">Check it <span aria-hidden="true">→</span></button>
       <p id="status" class="status" role="status" aria-live="polite"></p>
     </section>
 
@@ -53,11 +72,11 @@
     </section>
 
     <section class="card plain">
-      <h2>How to read the answer</h2>
+      <h2>Reading the sticker</h2>
       <ul class="legend">
-        <li><span class="dot dot-true"></span><strong>TRUE</strong> — the real numbers back the claim up.</li>
+        <li><span class="dot dot-true"></span><strong>TRUE</strong> — the real numbers back it up.</li>
         <li><span class="dot dot-false"></span><strong>NOT TRUE</strong> — the real numbers say otherwise.</li>
-        <li><span class="dot dot-unknown"></span><strong>CAN'T VERIFY</strong> — the claim is too vague, or the data isn't there. A claim nobody can check is a claim to walk away from.</li>
+        <li><span class="dot dot-unknown"></span><strong>CAN'T VERIFY</strong> — too vague, or no data. A claim nobody can check is a claim to walk away from.</li>
       </ul>
       <p class="fineprint">Pocket Checker only checks facts about price, size and trading activity.
       It can't tell you whether a coin is a good buy — nobody can. Never invest money you can't afford to lose
