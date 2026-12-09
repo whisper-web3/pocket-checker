@@ -133,7 +133,7 @@
     }
 
     // --- price level: "over $100", "costs $50", "is $5" ---
-    m = t.match(/(?:over|above|more than|at least|under|below|less than|costs?|priced at|is|trading at|worth)\s*\$\s*([\d,]+(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|b|m|k)?\b/);
+    m = t.match(/(?:over|above|more than|at least|under|below|less than|costs?|priced at|is|trading at|worth|to|hits?|reach(?:es)?|going to)\s*\$\s*([\d,]+(?:\.\d+)?)\s*(trillion|billion|million|thousand|bn|b|m|k)?\b/);
     if (m) {
       var pamt = parseMoney(m[1]) * (m[2] ? MONEY_WORDS[m[2]] : 1);
       var over = !/^\s*(under|below|less than)/.test(t) && !/\b(under|below|less than)\b/.test(t.slice(0, t.indexOf("$")));
