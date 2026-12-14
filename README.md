@@ -37,8 +37,7 @@ python3 -m http.server 8000
 Or just open `index.html` in a browser. The app is plain HTML/CSS/JS:
 `index.html`, `style.css`, `app.js`, `verdict.js` (pure verdict logic),
 `solana.js` (Solana mainnet onchain supply check), `sample-data.js`
-(labelled offline fallback snapshot), `screenshots/` (README screenshots —
-fresh shots owed, see above).
+(labelled offline fallback snapshot), `screenshots/` (README screenshot).
 
 ## How CoinGecko API is used
 
@@ -98,9 +97,8 @@ onchain data).
 
 ![Pocket Checker home](screenshots/consumer-1-home.png)
 
-![Pocket Checker verdict](screenshots/consumer-2-verdict.png)
 
-_Screenshots from the Dec 4 build — they predate the onchain-supply line added Dec 7, so fresh screenshots showing it are still owed before submission._
+_Clean redesign preview render (Dec 14, 2026) — live site: https://whisper-web3.github.io/pocket-checker/_
 
 ## Tests
 
